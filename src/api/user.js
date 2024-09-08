@@ -1,12 +1,10 @@
-const ServiceUser = require('../service/user')
-
 class ApiUser {
 
     async FindById(req, res) {
         try {
             const organizationId = 1
             const { id } = req.params
-            const user = await ServiceUser.FindById(id)
+            const user = { id } // await service.findById(userId)
 
             res.status(200).send({ user })
         } catch (error) {
@@ -17,7 +15,7 @@ class ApiUser {
     async FindAll(req, res) {
         try {
             const organizationId = 1
-            const users = await ServiceUser.FindAll()
+            const users = [{}] // await service.findById(userId)
 
             res.status(200).send({ users })
         } catch (error) {
@@ -29,9 +27,7 @@ class ApiUser {
         try {
             const organizationId = 1
             const { name, email, password, role } = req.body
-            const user = await ServiceUser.Create(
-                organizationId, name, email, password, role
-            )
+            const user = {} // await service.findById(userId)
 
             res.status(200).send({ user })
         } catch (error) {
@@ -42,11 +38,8 @@ class ApiUser {
     async Update(req, res) {
         try {
             const organizationId = 1
-            const { id } = req.params
             const { name, email, password, role } = req.body
-            const user = await ServiceUser.Update(
-                organizationId, id, name, email, password, role
-            )
+            const user = {} // await service.findById(userId)
 
             res.status(200).send({ user })
         } catch (error) {
