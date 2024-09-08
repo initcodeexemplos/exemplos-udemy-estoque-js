@@ -1,10 +1,11 @@
+const serviceInventoryMovement = require("../service/inventoryMovement")
+
 class ApiInventoryMovement {
 
     async FindById(req, res) {
         try {
-            const organizationId = 1
             const { id, inventoryId } = req.params
-            const inventoryMovement = {} // await service.findById(inventoryMovementId)
+            const inventoryMovement = await serviceInventoryMovement.FindById(inventoryId, id)
 
             res.status(200).send({ inventoryMovement })
         } catch (error) {
@@ -14,9 +15,8 @@ class ApiInventoryMovement {
     
     async FindAll(req, res) {
         try {
-            const organizationId = 1
             const { inventoryId } = req.params
-            const inventoryMovements = [{}] // await service.findById(inventoryMovementId)
+            const inventoryMovements = await serviceInventoryMovement.FindAll(inventoryId)
 
             res.status(200).send({ inventoryMovements })
         } catch (error) {
@@ -26,11 +26,12 @@ class ApiInventoryMovement {
 
     async Create(req, res) {
         try {
-            const organizationId = 1
-            const userId = 1
+            const userId = 6
             const { inventoryId } = req.params
             const { type, amount, productId } = req.body
-            const inventoryMovement = {} // await service.findById(inventoryMovementId)
+            const inventoryMovement = await serviceInventoryMovement.Create(
+                inventoryId, userId, type, amount, productId
+            )
 
             res.status(200).send({ inventoryMovement })
         } catch (error) {
@@ -40,10 +41,11 @@ class ApiInventoryMovement {
     
     async Update(req, res) {
         try {
-            const organizationId = 1
             const { id, inventoryId } = req.params
-            const { type, amount, productId } = req.body
-            const inventoryMovement = {} // await service.findById(inventoryMovementId)
+            const { type, amount } = req.body
+            const inventoryMovement = await serviceInventoryMovement.Update(
+                inventoryId, id, type, amount
+            )
 
             res.status(200).send({ inventoryMovement })
         } catch (error) {
@@ -53,9 +55,8 @@ class ApiInventoryMovement {
     
     async Delete(req, res) {
         try {
-            const organizationId = 1
             const { id, inventoryId } = req.params
-            const inventoryMovement = {} // await service.findById(inventoryMovementId)
+            const inventoryMovement = await serviceInventoryMovement.Delete(inventoryId, id)
 
             res.status(200).send({ inventoryMovement })
         } catch (error) {
