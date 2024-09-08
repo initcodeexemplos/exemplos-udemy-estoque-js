@@ -4,7 +4,7 @@ class ApiUser {
 
     async FindById(req, res) {
         try {
-            const organizationId = 1
+            const organizationId = req.session.organizationId
             const { id } = req.params
             const user = await serviceUser.FindById(organizationId, id)
 
@@ -16,7 +16,7 @@ class ApiUser {
     
     async FindAll(req, res) {
         try {
-            const organizationId = 1
+            const organizationId = req.session.organizationId
             const users =  await serviceUser.FindAll(organizationId)
 
             res.status(200).send({ users })
@@ -27,7 +27,7 @@ class ApiUser {
 
     async Create(req, res) {
         try {
-            const organizationId = 1
+            const organizationId = req.session.organizationId
             const { name, email, password, role } = req.body
             const user = await serviceUser.Create(organizationId, name, email, password, role)
 
@@ -39,7 +39,7 @@ class ApiUser {
     
     async Update(req, res) {
         try {
-            const organizationId = 1
+            const organizationId = req.session.organizationId
             const { id } = req.params
             const { name, email, password, role } = req.body
             const user = await serviceUser.Update(organizationId, id, name, email, password, role)
@@ -52,7 +52,7 @@ class ApiUser {
     
     async Delete(req, res) {
         try {
-            const organizationId = 1
+            const organizationId = req.session.organizationId
             const { id } = req.params
             const user = await serviceUser.Delete(organizationId, id)
 
@@ -61,6 +61,18 @@ class ApiUser {
             res.status(500).send({ msg: error.message })
         }
     }
+    
+    async Login(req, res) {
+        try {
+            const { email, password } = req.body
+            const token = await serviceUser.Login(email, password)
+
+            res.status(200).send({ token })
+        } catch (error) {
+            res.status(500).send({ msg: error.message })
+        }
+    }
+    // async Verify() {}
 }
 
 module.exports = new ApiUser()
