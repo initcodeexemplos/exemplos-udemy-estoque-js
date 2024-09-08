@@ -24,7 +24,7 @@ function authMiddleware(role) {
                 res.status(401).json({ msg: 'Permissão negada - Sem permissão' })
                 return
             }
-            console.log(decoded)
+
             req.session = decoded
             next()
         })
