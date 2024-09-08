@@ -1,10 +1,11 @@
+require('dotenv').config()
 const modelUser = require("../model/user")
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 
 const roles = ['admin', 'employee']
 const salt = 12
-const secretKey = "MeuSegredoForte"
+const secretKey = process.env.JWT_SECRET
 
 class ServiceUser {
     async FindAll(organizationId, transaction) {
