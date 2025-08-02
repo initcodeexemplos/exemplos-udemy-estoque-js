@@ -8,11 +8,17 @@ class Database {
 
     init() {
         this.db = new Sequelize({
-            database: process.env.DB_DATABASE,
-            host: process.env.DB_HOST,
-            username: process.env.DB_USER,
-            dialect: "mysql",
-            password: process.env.DB_PASSWORD
+            database: process.env.DB_DATABASE ?? 'exemplo',
+            host: process.env.DB_HOST ?? 'localhost',
+            username: process.env.DB_USER ?? 'root',
+            dialect: 'postgres',
+            password: process.env.DB_PASSWORD ?? '',
+            dialectOptions: {
+                ssl: {
+                    require: true,
+                    rejectUnauthorization: false
+                }
+            }
         })
     }
 }
